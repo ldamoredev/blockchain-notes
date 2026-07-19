@@ -283,6 +283,12 @@ def main() -> int:
     for color in ("#090D12", "#111821", "#17212C", "#293746", "#D8A84E", "#42C7B9", "#5DA9FF", "#8B7CF6", "#4CD28A", "#F06D78", "#E7EDF4", "#8B99A8"):
         if color not in css:
             errors.append(f"atlas.css: required palette color absent: {color}")
+    for color in ("#F3EEE3", "#EAE2D4", "#FFFBF3", "#CFC0AA", "#211E19", "#955717", "#17786F", "#2367A2"):
+        if color not in css:
+            errors.append(f"atlas.css: required light-theme color absent: {color}")
+    for obsolete_color in ("#f4f7f1", "#eaf0e5", "#4d781c"):
+        if obsolete_color in css:
+            errors.append(f"atlas.css: residual WASM light-theme color present: {obsolete_color}")
 
     generated_text = "\n".join(path.read_text(encoding="utf-8", errors="replace") for path in html_paths)
     for stale_brand in ("Compiled Intelligence", "wasm-ai/index.html", "wasm-ai-notes · v0 map"):

@@ -3,41 +3,43 @@
    execution visible without turning the reading surface into an exchange UI. */
 :root {
   color-scheme: light dark;
-  --bg: #f4f7f1;
-  --bg-2: #eaf0e5;
-  --panel: #ffffff;
-  --panel-2: #f1f5ed;
-  --panel-3: #e3ebdc;
-  --border: #cad6c4;
-  --border-2: #dce5d7;
-  --border-strong: #a8b9a2;
-  --fg: #152016;
-  --fg-soft: #2d3a2f;
-  --muted: #596b5c;
-  --muted-2: #728076;
-  --accent: #4d781c;
-  --accent-2: #b94334;
-  --accent-3: #176fc1;
-  --accent-soft: rgba(82, 127, 31, .10);
-  --accent-line: rgba(82, 127, 31, .28);
-  --cyan: #176fc1;
-  --sky: #176fc1;
-  --blue: #176fc1;
-  --indigo: #5d55b5;
-  --violet: #7750a8;
-  --fuchsia: #a43d8b;
-  --teal: #15795a;
-  --emerald: #19754f;
-  --amber: #966612;
-  --orange: #b84434;
-  --rose: #a53c62;
-  --red: #b92940;
-  --slate: #596b5c;
-  --verified: #167653;
-  --warning: #8a5a00;
-  --error: #b92940;
-  --shadow-card: 0 1px 2px rgba(21, 32, 22, .07), 0 10px 24px rgba(21, 32, 22, .07);
-  --shadow-hover: 0 6px 18px rgba(21, 32, 22, .13);
+  /* Light mode is an engineering ledger: mineral paper, graphite ink,
+     oxidized copper, state teal, and execution blue. */
+  --bg: #F3EEE3;
+  --bg-2: #EAE2D4;
+  --panel: #FFFBF3;
+  --panel-2: #F7F0E4;
+  --panel-3: #EDE3D2;
+  --border: #CFC0AA;
+  --border-2: #DED2C0;
+  --border-strong: #A99478;
+  --fg: #211E19;
+  --fg-soft: #403A31;
+  --muted: #6D6559;
+  --muted-2: #857A6A;
+  --accent: #955717;
+  --accent-2: #17786F;
+  --accent-3: #2367A2;
+  --accent-soft: rgba(149, 87, 23, .10);
+  --accent-line: rgba(149, 87, 23, .30);
+  --cyan: #2367A2;
+  --sky: #2367A2;
+  --blue: #2367A2;
+  --indigo: #4F5DA5;
+  --violet: #6C4B96;
+  --fuchsia: #913E78;
+  --teal: #17786F;
+  --emerald: #27754D;
+  --amber: #8C5B0B;
+  --orange: #A94A2B;
+  --rose: #9C3E5B;
+  --red: #AE303C;
+  --slate: #6D6559;
+  --verified: #24734A;
+  --warning: #855408;
+  --error: #AE303C;
+  --shadow-card: 0 1px 2px rgba(65, 49, 27, .08), 0 10px 26px rgba(65, 49, 27, .07);
+  --shadow-hover: 0 7px 20px rgba(65, 49, 27, .14);
   --topbar-h: 62px;
   --sidebar-w: 272px;
   --rightrail-w: 250px;
@@ -100,6 +102,14 @@ body {
   line-height: 1.55;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+html:not([data-theme="dark"]) body {
+  background:
+    linear-gradient(90deg, rgba(35, 103, 162, .035) 1px, transparent 1px) 0 0/72px 100%,
+    linear-gradient(rgba(149, 87, 23, .045) 1px, transparent 1px) 0 0/100% 34px,
+    linear-gradient(135deg, transparent 0 73%, rgba(23, 120, 111, .025) 73% 73.2%, transparent 73.2%) 0 0/220px 220px,
+    radial-gradient(1050px 520px at 14% -8%, rgba(149, 87, 23, .09), transparent 60%),
+    var(--bg);
 }
 html[data-theme="dark"] body {
   background:
@@ -170,6 +180,11 @@ svg { width: 18px; height: 18px; flex-shrink: 0; }
   z-index: 90;
 }
 html[data-theme="dark"] .sidebar { background: rgba(19, 27, 36, .97); }
+html:not([data-theme="dark"]) .sidebar {
+  background:
+    linear-gradient(180deg, rgba(255, 251, 243, .98), rgba(247, 240, 228, .97)),
+    var(--panel);
+}
 .sidebar summary { display: flex; list-style: none; cursor: pointer; }
 .sidebar summary::-webkit-details-marker { display: none; }
 .sidebar-head { display: flex; flex-direction: column; gap: 12px; }
@@ -383,6 +398,10 @@ details[open] > summary .chev { transform: rotate(180deg); }
   justify-content: space-between;
 }
 html[data-theme="dark"] .topbar { background: rgba(22, 24, 29, .92); }
+html:not([data-theme="dark"]) .topbar {
+  background: color-mix(in srgb, var(--panel) 91%, transparent);
+  box-shadow: 0 1px 0 rgba(149, 87, 23, .04);
+}
 .menu-toggle { display: none !important; }
 .icon-btn {
   width: 36px;
@@ -645,6 +664,13 @@ html[data-theme="dark"] .topbar { background: rgba(22, 24, 29, .92); }
   background: var(--panel);
   box-shadow: var(--shadow-card);
   font-family: var(--font-mono);
+}
+html:not([data-theme="dark"]) .execution-map {
+  background:
+    linear-gradient(90deg, rgba(35, 103, 162, .035) 1px, transparent 1px) 0 0/38px 100%,
+    linear-gradient(rgba(149, 87, 23, .035) 1px, transparent 1px) 0 0/100% 28px,
+    var(--panel);
+  box-shadow: 0 1px 2px rgba(65, 49, 27, .08), 0 14px 30px rgba(65, 49, 27, .09);
 }
 .execution-map::before,
 .execution-map::after {
