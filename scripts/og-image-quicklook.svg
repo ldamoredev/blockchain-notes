@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="630" viewBox="0 0 630 630">
+  <!--
+    macOS Quick Look renders wide SVG thumbnails on a square canvas by clipping
+    their horizontal extent. This wrapper fits the canonical 1200×630 SVG into
+    that square; rasterize-brand-assets.sh then crops the centered 1200×630 band.
+    It is a rasterizer compatibility shim, not a published brand source.
+  -->
+  <image href="../static/assets/og-image.svg" x="0" y="149.625" width="630" height="330.75" preserveAspectRatio="none"/>
+</svg>
